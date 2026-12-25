@@ -2,12 +2,12 @@ import json
 import os
 from pathlib import Path
 from datetime import datetime
-from balethon import Client, ReplyKeyboard
+from balethon import Client
+from balethon.objects import ReplyKeyboard
 
 TOKEN = os.getenv("BOT_TOKEN", "").strip()
 BOT_USERNAME = os.getenv("BOT_USERNAME", "").strip().lstrip("@")
 ADMIN_ID = os.getenv("ADMIN_ID", "").strip()
-SUPPORT = os.getenv("SUPPORT_USERNAME", "@VAXTOR")
 REWARD = 2000
 MIN_WITHDRAW = 10000
 DATA_FILE = Path(os.getenv("DATA_FILE", "data.json"))
@@ -45,7 +45,7 @@ def keyboard():
         ["💎 شروع کسب درآمد"],
         ["🏠 حساب کاربری", "🌟 برترین کاربران"],
         ["📊 تاریخچه برداشت", "💸 برداشت از حساب"],
-        ["📜 قوانین", "📞 پشتیبانی", "📚 راهنما"],
+        ["📜 قوانین", "📚 راهنما"],
         resize=True
     )
 
@@ -152,8 +152,6 @@ async def messages(message):
             "۴. درخواست برداشت پس از بررسی مدیر تعیین تکلیف می‌شود.\n"
             "۵. ثبت درخواست به معنی تضمین پرداخت نیست."
         )
-    elif text in ("📞 پشتیبانی", "پشتیبانی"):
-        await message.reply(f"📞 پشتیبانی: {SUPPORT}")
     elif text in ("📚 راهنما", "راهنما"):
         await message.reply(
             "📚 راهنما\n۱. لینک دعوت خود را از شروع کسب درآمد بگیرید.\n"
